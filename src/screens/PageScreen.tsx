@@ -82,6 +82,8 @@ export function PageScreen() {
   return (
     <div className="min-h-dvh w-full bg-paper">
       <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col items-center px-4 pb-28 pt-8">
+        <h1 className="mb-4 text-lg font-semibold text-ink">Logbook</h1>
+
         <header className="mb-6 flex w-full max-w-sm items-center justify-between">
           <button
             type="button"
@@ -92,7 +94,7 @@ export function PageScreen() {
             ←
           </button>
           <div className="text-center">
-            <h1 className="text-base font-semibold text-ink">{title}</h1>
+            <p className="text-base font-semibold text-ink">{title}</p>
             <p className="text-xs text-ink/40">{loggedCount} days logged</p>
           </div>
           <button

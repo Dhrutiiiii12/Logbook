@@ -69,10 +69,13 @@ export function Settings() {
   return (
     <div className="min-h-dvh w-full bg-paper">
       <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-10 px-5 pb-28 pt-8">
-        <h1 className="text-lg font-semibold text-ink">Settings</h1>
+        <div>
+          <h1 className="text-lg font-semibold text-ink">Logbook</h1>
+          <p className="text-sm text-ink/50">Settings</p>
+        </div>
 
         {storageMode === "memory" && (
-          <p className="-mt-6 rounded-md border border-accent/30 bg-accent/5 px-3 py-2 text-xs text-accent">
+          <p className="rounded-md border border-accent/30 bg-accent/5 px-3 py-2 text-xs text-accent">
             Local storage is blocked in this browser profile, so nothing will be saved after this tab
             closes. Try a regular, unmanaged browser profile to keep your entries.
           </p>

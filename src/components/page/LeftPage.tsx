@@ -1,4 +1,3 @@
-import { useId } from "react";
 import type { PageRow } from "./types";
 import { JitteredText } from "./JitteredText";
 import { wrapText } from "../../lib/wrapText";
@@ -20,7 +19,6 @@ const FOOTER_TOP = PAGE_HEIGHT - 140;
 const BODY_BOTTOM = FOOTER_TOP - 20;
 
 export function LeftPage({ title, rows, observations = [], editableDates, onSelectDate }: LeftPageProps) {
-  const grainId = useId();
   const bodyTop = PAGE_HEADER_BOTTOM;
   const bodyHeight = BODY_BOTTOM - bodyTop;
   const rowHeight = bodyHeight / rows.length;
@@ -36,15 +34,7 @@ export function LeftPage({ title, rows, observations = [], editableDates, onSele
       role="img"
       aria-label={`${title} journal entries`}
     >
-      <defs>
-        <filter id={grainId} x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise" />
-          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.035 0" />
-        </filter>
-      </defs>
-
       <rect x={0} y={0} width={LEFT_PAGE_WIDTH} height={PAGE_HEIGHT} fill={PAPER} />
-      <rect x={0} y={0} width={LEFT_PAGE_WIDTH} height={PAGE_HEIGHT} filter={`url(#${grainId})`} />
 
       {rows.map((row, i) => {
         const y = bodyTop + (i + 1) * rowHeight;
