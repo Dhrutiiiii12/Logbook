@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { Habit } from "../../db/types";
 import type { PageRow } from "./types";
 import { HandDrawnX } from "./HandDrawnX";
@@ -21,6 +22,7 @@ export function rightPageWidth(habitCount: number): number {
 }
 
 export function RightPage({ title, rows, habits, editableDates, onToggleHabit }: RightPageProps) {
+  const grainId = useId();
   const pageWidth = rightPageWidth(habits.length);
   const bodyTop = PAGE_HEADER_BOTTOM;
   const bodyBottom = PAGE_HEIGHT - FOOTER_TOP_OFFSET;
@@ -46,7 +48,15 @@ export function RightPage({ title, rows, habits, editableDates, onToggleHabit }:
       role="img"
       aria-label={`${title} habits`}
     >
+      <defs>
+        <filter id={grainId} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise" />
+          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.035 0" />
+        </filter>
+      </defs>
+
       <rect x={0} y={0} width={pageWidth} height={PAGE_HEIGHT} fill={PAPER} />
+      <rect x={0} y={0} width={pageWidth} height={PAGE_HEIGHT} filter={`url(#${grainId})`} />
 
       {/* Ruled grid, faint — horizontal per day row, vertical per habit column */}
       {rows.map((row, i) => {

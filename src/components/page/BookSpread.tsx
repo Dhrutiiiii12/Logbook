@@ -25,7 +25,16 @@ export function BookSpread({ left, right, leftAspect, rightAspect, heightClassNa
         {left}
       </div>
 
-      <div className="mx-2 w-px shrink-0 self-stretch bg-ink/10 sm:mx-4" aria-hidden="true" />
+      <div className="relative mx-1 flex w-7 shrink-0 items-stretch justify-center sm:mx-2 sm:w-11" aria-hidden="true">
+        <div
+          className="absolute inset-y-0 left-0 w-full"
+          style={{
+            background:
+              "linear-gradient(to right, transparent, rgba(27,42,65,0.14) 46%, rgba(27,42,65,0.14) 54%, transparent)",
+          }}
+        />
+        <div className="relative w-px self-stretch bg-ink/20" />
+      </div>
 
       <div className="h-full shrink-0 overflow-hidden rounded-lg" style={{ aspectRatio: rightAspect }}>
         {right}

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { LeftPage, LEFT_PAGE_WIDTH } from "../components/page/LeftPage";
 import { RightPage, rightPageWidth } from "../components/page/RightPage";
 import { BookSpread } from "../components/page/BookSpread";
+import { BookFlip } from "../components/page/BookFlip";
 import type { PageRow } from "../components/page/types";
 import { PAGE_HEIGHT } from "../lib/pageTheme";
 import { ReflectionSheet } from "../components/ReflectionSheet";
@@ -119,8 +120,33 @@ export function PageScreen() {
           Tap a box on the right to cross off a habit. Tap a line on the left to write.
         </p>
 
-        <div className="w-full overflow-x-auto pb-8">
+        <div className="hidden w-full overflow-x-auto pb-8 md:block">
           <BookSpread
+            leftAspect={`${LEFT_PAGE_WIDTH} / ${PAGE_HEIGHT}`}
+            rightAspect={`${rightPageWidth(habitsForMonth.length)} / ${PAGE_HEIGHT}`}
+            left={
+              <LeftPage
+                title={title}
+                rows={rows}
+                observations={observations}
+                editableDates={editableDates}
+                onSelectDate={setSelectedDate}
+              />
+            }
+            right={
+              <RightPage
+                title={title}
+                rows={rows}
+                habits={habitsForMonth}
+                editableDates={editableDates}
+                onToggleHabit={handleToggleHabit}
+              />
+            }
+          />
+        </div>
+
+        <div className="w-full pb-8 md:hidden">
+          <BookFlip
             leftAspect={`${LEFT_PAGE_WIDTH} / ${PAGE_HEIGHT}`}
             rightAspect={`${rightPageWidth(habitsForMonth.length)} / ${PAGE_HEIGHT}`}
             left={

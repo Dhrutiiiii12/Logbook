@@ -1,6 +1,8 @@
+import { useId } from "react";
 import type { PageRow } from "./types";
 import { JitteredText } from "./JitteredText";
 import { wrapText } from "../../lib/wrapText";
+import { buildDayGist } from "../../lib/dayGist";
 import { FONT_HAND, FONT_MONO, INK, INK_MID, INK_FAINT, PAGE_HEADER_BOTTOM, PAGE_HEIGHT, PAPER } from "../../lib/pageTheme";
 
 export type LeftPageProps = {
@@ -18,6 +20,7 @@ const FOOTER_TOP = PAGE_HEIGHT - 140;
 const BODY_BOTTOM = FOOTER_TOP - 20;
 
 export function LeftPage({ title, rows, observations = [], editableDates, onSelectDate }: LeftPageProps) {
+  const grainId = useId();
   const bodyTop = PAGE_HEADER_BOTTOM;
   const bodyHeight = BODY_BOTTOM - bodyTop;
   const rowHeight = bodyHeight / rows.length;
@@ -33,7 +36,15 @@ export function LeftPage({ title, rows, observations = [], editableDates, onSele
       role="img"
       aria-label={`${title} journal entries`}
     >
+      <defs>
+        <filter id={grainId} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise" />
+          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.035 0" />
+        </filter>
+      </defs>
+
       <rect x={0} y={0} width={LEFT_PAGE_WIDTH} height={PAGE_HEIGHT} fill={PAPER} />
+      <rect x={0} y={0} width={LEFT_PAGE_WIDTH} height={PAGE_HEIGHT} filter={`url(#${grainId})`} />
 
       {rows.map((row, i) => {
         const y = bodyTop + (i + 1) * rowHeight;
@@ -44,13 +55,13 @@ export function LeftPage({ title, rows, observations = [], editableDates, onSele
         {title.toUpperCase()}
       </text>
       <JitteredText x={MARGIN} y={190} seedKey={`${title}:leftheader`} fill={INK} fontSize={56}>
-        What I'm proud of
+        The gist
       </JitteredText>
 
       {rows.map((row, i) => {
         const ruleY = bodyTop + (i + 1) * rowHeight;
         const rowTopY = bodyTop + i * rowHeight;
-        const proud = row.day?.proud?.trim();
+        const gist = buildDayGist(row.day);
         const editable = isEditable(row.date);
         return (
           <g
@@ -64,7 +75,7 @@ export function LeftPage({ title, rows, observations = [], editableDates, onSele
             <text x={MARGIN} y={ruleY - 6} fontFamily={FONT_MONO} fontSize={13} fill={INK_MID}>
               {row.lineNumber}
             </text>
-            {proud ? (
+            {gist ? (
               <JitteredText
                 x={MARGIN + 32}
                 y={ruleY - 8}
@@ -73,7 +84,7 @@ export function LeftPage({ title, rows, observations = [], editableDates, onSele
                 fontSize={Math.min(26, rowHeight * 0.6)}
                 maxWidth={contentRight - (MARGIN + 32) - 8}
               >
-                {proud}
+                {gist}
               </JitteredText>
             ) : (
               editable && (

@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { LeftPage, LEFT_PAGE_WIDTH } from "../components/page/LeftPage";
 import { RightPage, rightPageWidth } from "../components/page/RightPage";
 import { BookSpread } from "../components/page/BookSpread";
+import { BookFlip } from "../components/page/BookFlip";
 import { buildExampleMonth } from "../lib/exampleMonth";
 import { db } from "../db/db";
 import { updateSettings } from "../hooks/useSettings";
@@ -42,9 +43,18 @@ export function Onboarding() {
           Thirty seconds a night. This is what a month looks like once it's full.
         </p>
 
-        <div className="mt-8 w-full overflow-x-auto">
+        <div className="mt-8 hidden w-full overflow-x-auto md:block">
           <BookSpread
-            heightClassName="h-[52vh] min-h-[380px] max-h-[620px]"
+            heightClassName="h-[600px]"
+            leftAspect={`${LEFT_PAGE_WIDTH} / ${PAGE_HEIGHT}`}
+            rightAspect={`${rightPageWidth(example.habits.length)} / ${PAGE_HEIGHT}`}
+            left={<LeftPage title={example.title} rows={example.rows} observations={example.observations} />}
+            right={<RightPage title={example.title} rows={example.rows} habits={example.habits} />}
+          />
+        </div>
+
+        <div className="mt-8 w-full md:hidden">
+          <BookFlip
             leftAspect={`${LEFT_PAGE_WIDTH} / ${PAGE_HEIGHT}`}
             rightAspect={`${rightPageWidth(example.habits.length)} / ${PAGE_HEIGHT}`}
             left={<LeftPage title={example.title} rows={example.rows} observations={example.observations} />}

@@ -18,7 +18,7 @@ export function Day7MiniPageModal() {
         <p className="mb-1 text-center text-sm font-medium text-ink">Seven days in</p>
         <p className="mb-4 text-center text-xs text-ink/50">Here's what you've built so far.</p>
         <div
-          className="mx-auto h-[50vh] max-h-[420px] overflow-hidden rounded-sm border border-ink/10"
+          className="mx-auto w-full overflow-hidden rounded-sm border border-ink/10"
           style={{ aspectRatio: `${LEFT_PAGE_WIDTH} / ${PAGE_HEIGHT}` }}
         >
           <LeftPage title="Day 7" rows={rows} />
